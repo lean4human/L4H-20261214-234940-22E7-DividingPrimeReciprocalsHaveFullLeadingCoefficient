@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c05b6d8f9e339260d1c3901980b0e8362090e2e6c214c473993ccfd91f5e31a6",
-      "source": {
-        "revision": "d0510fafca2db8b0b9445903a0d67e41dbded533",
-        "path": "README.md",
-        "sha256": "0e02ded6f60755713340d737945fe065a27dbb1955fb20c102242dd03cef11aa",
-        "authors": [
-          "Paul Erdős",
-          "Ronald Graham",
-          "Imre Ruzsa",
-          "Ernst Straus"
-        ],
-        "locator": "Printed p. 90, equation (7) and the sentence immediately following it, read in light of its stated implication from uniform boundedness.",
-        "prior_credit": "The authors give a fixed positive coefficient in equation (7). The complementary relation and Mertens’ estimate explain the leading coefficient one. Terence Tao’s 2025 discussion outlines a possible proof strategy."
-      },
       "reading": {
         "en": {
           "statement": "Let $B_n=\\binom{2n}{n}$ be the central binomial coefficient. Define $S(n)=\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p\\mid B_n}}\\frac{1}{p}$. Does every $\\varepsilon>0$ admit a threshold after which every integer $n$ satisfies\n\n$$\nS(n)>(1-\\varepsilon)\\log\\log n\n$$?",
@@ -38,7 +23,46 @@
           "title": "整除中心二项式系数的素数倒数和的主项系数趋于一",
           "value": "这项猜想要求在每个充分大的指标处，整除素数倒数和都取得全体素数倒数和的主项。形式化后可明确检验式（7）的主项系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "range (n+1) 包含 n，素性去掉 0 和 1。N 可提高到 3，log log n 在此范围为正。以 ε/2 作为裕量可以从非严格主项改写得到严格不等式。",
+        "correspondence": {
+          "conclusion": "S(n) 严格大于 (1−ε)log log n，使用自然对数。Lean 在比较式中把下界写在左侧。",
+          "correspondence": "用总体素数倒数和的上界，候选的严格最终下界与目录所写的主项系数一等价。第 90 页原印 c>1−ε 的字面全称读法会涵盖 c>1，证据保留这个差别。",
+          "definitions": "原稿 B_n 是二倍下标的中心二项式系数，S(n) 是所有 p≤n 且整除 B_n 的素数的实数倒数之和。Lean 采用 Nat.centralBinom、Finset.range、素性和自然数整除。",
+          "hypotheses": "任取实数 ε>0，然后存在 N≥3，要求所有整数 n≥N 满足结论。这个最终范围内整数与自然数等价。",
+          "reviewer": "site-review-aTSaolXxJlR3TLCqKYqC3s3WcsEcXV8bKkAs5ZQ7ERo",
+          "scope": "只审该渐近下界。第 83 页和 Er79 第 67 页第 1 题的互补一致界，以及第 90 页顶段按准确幂筛选的窗口外和，分别用作范围对照。",
+          "source_statement": "EGRS75 印刷第 90 页式（7）和紧随其后的 “There is no doubt” 句，结合其互补有界推论及 Bloom 第 377 题背景段，固定整除素数倒数和主项系数一的提问。"
+        },
+        "dependencies": "冻结 Target.lean 第 1 行导入 Mathlib。数学对应使用互补分解和 Mertens 素数倒数估计。已评固定文件中的 sorry 声明只作范围对照。",
+        "domains": "n 和 p 在 Lean 中为自然数，n 的实际范围从三开始。ε、倒数、系数和对数值属于实数。",
+        "evidence": {
+          "audit_sha256": "f0bc751ccf0f1539b2d3d96d7890e6efe61660db135bb15d8a488065addf486e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "294da961b743bb078f8b8dc307d9ff365926c62ca850928d3d543769156e081d"
+        },
+        "nonvacuity": "任何 N 都留下无限多 n。0<ε<1 时要求正的、无界增长的下界。证明或否证这个闭合命题即可回答同一主项问题。",
+        "preparer": "site-publication-d0510fafca2db8b0b9445903a0d67e41dbded533",
+        "reviewer": "site-review-aTSaolXxJlR3TLCqKYqC3s3WcsEcXV8bKkAs5ZQ7ERo",
+        "source_sha256": "0e02ded6f60755713340d737945fe065a27dbb1955fb20c102242dd03cef11aa",
+        "target_digest": "c05b6d8f9e339260d1c3901980b0e8362090e2e6c214c473993ccfd91f5e31a6"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald Graham",
+          "Imre Ruzsa",
+          "Ernst Straus"
+        ],
+        "locator": "Printed p. 90, equation (7) and the sentence immediately following it, read in light of its stated implication from uniform boundedness.",
+        "path": "README.md",
+        "prior_credit": "The authors give a fixed positive coefficient in equation (7). The complementary relation and Mertens’ estimate explain the leading coefficient one. Terence Tao’s 2025 discussion outlines a possible proof strategy.",
+        "revision": "d0510fafca2db8b0b9445903a0d67e41dbded533",
+        "sha256": "0e02ded6f60755713340d737945fe065a27dbb1955fb20c102242dd03cef11aa"
+      },
+      "state": "ready",
+      "target_digest": "c05b6d8f9e339260d1c3901980b0e8362090e2e6c214c473993ccfd91f5e31a6"
     }
   }
 }
