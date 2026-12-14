@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "组合数的顶部是 2n，底部是 n。限制到 n≥3 与任一正整数尾段等价。",
+      "clause": "central-binomial",
+      "conclusion": "Lean 将这一中心二项式系数传入自然数整除关系，正是式（7）求和下标所用的对象。",
+      "definitions": "冻结稿第 5 行及第 35 行定义 B_n 为 binom(2n,n)，Target.lean 第 8 行用 Nat.centralBinom n。",
+      "dependencies": "Mathlib 的 Nat.centralBinom 是该组合数的规范定义。此处对冻结声明作静态核读。",
+      "hypotheses": "下标 n 是自然数且由第 5 行强制 N≤n、3≤N，所以作为原文的正整数使用。",
+      "nonvacuity": "中心二项式系数在每个足够大的 n 上都有值，整除条件因 n 和素数 p 改变。",
+      "quantifiers": "B_n 对每个达到所选门槛的下标 n 重新取值，定义本身没有需要另外选择的参数。",
+      "scope_and_credit": "同一组合数见 EGRS75 第 83 页定义段和第 90 页式（7）。提问归于四位论文作者。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=0、1 因素性被排除。虽然 p=n 的奇素数不整除 B_n，定义仍按印本包含 p=n。",
+      "clause": "prime-reciprocal-sum",
+      "conclusion": "每个入选素数贡献实数 1/p。求和只使用素数本身作为分母，素因子的指数无需取值。",
+      "definitions": "冻结稿第 5 行和第 35 行的 S(n) 对应 Target.lean 第 7 至 9 行的筛选有限和。",
+      "dependencies": "有限求和、自然数素性和整除来自 Mathlib。素性确保实数倒数的分母大于零。",
+      "hypotheses": "Finset.range (n+1) 实现包含上端点的截断，Prime 和 p ∣ Nat.centralBinom n 都必须成立。",
+      "nonvacuity": "n≥3 时 p=2 入选，因为 B_n=2·binom(2n−1,n−1)。筛选集合在实际范围内有项。",
+      "quantifiers": "对固定 n 逐个遍历 p≤n 的自然数，每个满足素性与整除条件的 p 恰贡献一个项。",
+      "scope_and_credit": "整除条件逐项对应 EGRS75 第 90 页式（7）。互补和与窗口外和的取项各有独立规则。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "任何拟用的门槛都可提高到至少三。口语的门槛之后若严格排除门槛本身，增加一即可换成闭尾段。",
+      "clause": "eventual-threshold",
+      "conclusion": "对于选定的 N，之后每一个下标都须满足严格公式，包括 n=N 的边界。",
+      "definitions": "冻结稿第 5、17、35、43 行给出充分大下标及至少为三的门槛，Target.lean 第 4 至 5 行逐项落实。",
+      "dependencies": "这里使用自然数的共同尾段完成域和量词的对应，无需把渐近过滤器加入冻结定义。",
+      "hypotheses": "ε 取严格正值。N : ℕ 且 N≥3。尾段条件 N≤n 在原稿所说的整数中等价于同一自然数条件。",
+      "nonvacuity": "每个 N 留下无限多个 n。一个固定精度内的无穷多反例即可否证当前最终量词。",
+      "quantifiers": "量词依次为每个正实数 ε、存在对应 N、所有 n≥N。N 可以依赖 ε，不依赖后续选取的 n。",
+      "scope_and_credit": "这是 EGRS75 第 90 页在 Bloom 目录中的渐近改述，覆盖所有充分大的 n。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε 取 1 时下界为零，取大于 1 时为负。若改述为最终非严格界，可用 ε/2 恢复严格形式。",
+      "clause": "strict-asymptotic-lower-bound",
+      "conclusion": "把 Lean 比较式的左右两侧互换并反转比较符，恰得到原稿的严格大于关系。",
+      "definitions": "冻结稿第 8、38 行的 S(n)>(1−ε)log log n 对应 Target.lean 第 6 至 9 行的实数严格小于式。",
+      "dependencies": "Mertens 的总和估计上界与互补恒等式用于比对出处和目录渐近式。Lean 直接陈述下界。",
+      "hypotheses": "n≥3 确保普通意义下的双自然对数定义良好且为正。ε 为正实数并可任意小。",
+      "nonvacuity": "取 0<ε<1 时，所要求的下界随 n 增长。固定某个正系数的估计不能给出全部 ε 的结论。",
+      "quantifiers": "每个固定 ε>0 的系数 1−ε 用于其门槛后所有 n。这表示任意低于一的固定系数都可取得。",
+      "scope_and_credit": "第 90 页实印 c>1−ε。Bloom 目录给出主项系数一的改述，Pomerance 提供背景估计，Tao 提供尝试思路。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "294da961b743bb078f8b8dc307d9ff365926c62ca850928d3d543769156e081d",
+  "repository": "lean4human/L4H-20261214-234940-22E7-DividingPrimeReciprocalsHaveFullLeadingCoefficient",
+  "reviewer_operation": "site-review-aTSaolXxJlR3TLCqKYqC3s3WcsEcXV8bKkAs5ZQ7ERo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 90 页式（7）指定整除条件、含端点截断和严格下界。其后一句把趋近系数一与不整除和的一致界相联系，目录第 377 题第 421 行明确写成主项系数一。因全体素数倒数和为 log log n+O(1)，该渐近式与任意正 ε 的严格最终下界互相推出，且字面上要求全部 c>1−ε 会与该上界矛盾。冻结命题包含该已定位提问所需的所有量词和条件。其否定等价于存在 ε>0，使任一 N≥3 后仍有 n≥N 满足 S(n)≤(1−ε)log log n。EGRS75 第 83 页、Er79 第 67 页及 EGRS75 第 90 页顶段的相邻问题均有各自的定义和量词。",
+  "source_digest": "0e02ded6f60755713340d737945fe065a27dbb1955fb20c102242dd03cef11aa",
+  "target_id": "proposition"
+}
